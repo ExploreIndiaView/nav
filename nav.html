@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Version Update - Birthday</title>
+  <style>
+    body {
+      background: #0a0a0f;
+      color: #00ffcc;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding: 40px;
+    }
+    .container {
+      background: #111;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.6);
+      display: inline-block;
+      min-width: 60%;
+    }
+    .fade { opacity: 0; transition: opacity 1s ease-in; }
+    .fade.show { opacity: 1; }
+    .console {
+      background: #000;
+      color: #39ff14;
+      text-align: left;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      min-height: 150px;
+      box-shadow: inset 0 0 15px rgba(0,255,0,0.5);
+      font-size: 1em;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+    .loading-bar {
+      width: 0%;
+      height: 18px;
+      background: linear-gradient(90deg, #39ff14, #0ff);
+      border-radius: 10px;
+      margin: 20px auto;
+      transition: width 3s ease-in-out;
+    }
+    .glow {
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff, 0 0 30px #0ff, 0 0 60px #0ff;
+      font-size: 2.3em;
+      margin-top: 15px;
+    }
+    img {
+      max-width: 200px;
+      border-radius: 12px;
+      margin: 15px;
+      box-shadow: 0 0 25px rgba(0,255,204,0.8);
+    }
+    .logos {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="update" class="fade">New Version Updated ✅</h1>
+    <div id="console" class="console fade"></div>
+    <div id="install" class="fade">
+      <h2>Installing New Version...</h2>
+      <div class="loading-bar" id="bar"></div>
+    </div>
+    <div id="photo" class="fade">
+      <img src="chomu.jpg" alt="Navratan">
+    </div>
+    <h1 id="wish" class="glow fade">🎉 Happy Birthday Navratan 🎉</h1>
+    <div id="logos" class="logos fade">
+      <img src="explore-logo.jpg" alt="Explore India View">
+      <img src="Logo_IITianCraft.jpg" alt="IITianCraft">
+    </div>
+  </div>
+
+  <script>
+    const consoleBox = document.getElementById("console");
+    const lines = [
+      "> System booting...",
+      "> Checking dependencies...",
+      "> Compiling modules...",
+      "> Launching startup sequence...",
+      "> Version v+1 Initialized 🚀",
+      "> Preparing installation..."
+    ];
+
+    function typeLine(line, delay) {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          consoleBox.textContent += line + "\n";
+          consoleBox.scrollTop = consoleBox.scrollHeight;
+          resolve();
+        }, delay);
+      });
+    }
+
+    async function runSequence() {
+      // Show update
+      setTimeout(() => document.getElementById("update").classList.add("show"), 500);
+
+      // Show console typing
+      setTimeout(() => {
+        consoleBox.classList.add("show");
+        (async () => {
+          for (let i = 0; i < lines.length; i++) {
+            await typeLine(lines[i], 1000);
+          }
+        })();
+      }, 2000);
+
+      // Installing bar
+      setTimeout(() => {
+        document.getElementById("install").classList.add("show");
+        setTimeout(() => document.getElementById("bar").style.width = "100%", 800);
+      }, 8000);
+
+      // Photo
+      setTimeout(() => document.getElementById("photo").classList.add("show"), 12000);
+
+      // Wish
+      setTimeout(() => document.getElementById("wish").classList.add("show"), 15000);
+
+      // Logos
+      setTimeout(() => document.getElementById("logos").classList.add("show"), 17000);
+    }
+
+    runSequence();
+  </script>
+</body>
+</html>
